@@ -1,10 +1,9 @@
-# TODO: Add Delete Button Frontend for Categories
+# TODO: Convert FBV to CBV in api/views.py
 
-The DELETE functionality is already implemented in:
-- API: DELETE /api/v1/category/<id>/ (protected if OrderItems exist)
-- DRF browsable API: DELETE button on detail page HTML form (/api/v1/category/<id>/)
-- Django Admin: Delete buttons and actions at /admin/api/category/
+## Steps:
+- [x] Step 1: Update views.py with CBV classes (remove FBVs, add ListCreateAPIView etc.)
+- [x] Step 2: Update urls.py (imports and .as_view())
+- [x] Step 3: Test endpoints with runserver
+- [x] Step 4: Mark complete
 
-User did not want HTML frontend, so reverted those changes.
-
-Task complete - delete buttons available via Admin and DRF UI.
+All steps completed! FBV successfully converted to CBV.

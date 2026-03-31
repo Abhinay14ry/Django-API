@@ -1,24 +1,28 @@
 from rest_framework import serializers
-from .models import Category, Table
+from .models import Category, Food, Table, Order, OrderItem
 
-class CategorySerializer(serializers.Serializer):
-   id = serializers.IntegerField(read_only=True)
-   name = serializers.CharField()
-   
-   def create(self, validated_data):
-      category = Category.objects.create(name = validated_data.get('name'))
-      return category
-   
-# validated_data = {"name":"new data"}
+class CategorySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Category
+        fields = '__all__'
+
+class FoodSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Food
+        fields = '__all__'
 
 class TableSerializer(serializers.ModelSerializer):
     class Meta:
         model = Table
         fields = '__all__'
 
-# from rest_framework import serializers
-# from .models import Student
-# class StudentSerializer(serializers.ModelSerializer):
-#     class Meta:
-#         model=Student
-#         fields="__all__"
+class OrderSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Order
+        fields = '__all__'
+
+class OrderItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OrderItem
+        fields = '__all__'
+
